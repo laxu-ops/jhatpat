@@ -6,10 +6,12 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>Reaction Time Test – How Fast Are You? | Jhatpat</title>
+    <title>
+      FlashPlay – Free Quick Browser Games: Reaction, Memory & Click Speed Tests
+    </title>
     <meta
       name="description"
-      content="Free online reaction time test. Tap when the pad turns green, pick Easy, Medium or Hard, and compare your speed in milliseconds. No sign-up, works on phones."
+      content="FlashPlay is a free collection of 60-second browser games: reaction time test, number memory test and click speed test. No sign-up. Beat your personal best."
     />
     <link rel="canonical" href="https://game-nine-alpha-33.vercel.app/" />
     <link
@@ -17,15 +19,17 @@
       href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>"
     />
     <meta name="theme-color" content="#14213D" />
+    <meta
+      name="google-site-verification"
+      content="3DDzvPcKEiAqcd7s5VFhdcmq6cASnZN2hl5qi6PA4xc"
+    />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "Jhatpat Reaction Time Test",
-        "applicationCategory": "GameApplication",
-        "operatingSystem": "Any",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "description": "A free browser reaction time test with three difficulty levels."
+        "@type": "WebSite",
+        "name": "FlashPlay",
+        "url": "https://game-nine-alpha-33.vercel.app/",
+        "description": "Free quick browser games: reaction time, number memory and click speed tests."
       }
     </script>
     <style>
@@ -39,7 +43,7 @@
         --stop: #d7263d;
         --wait: #f5a400;
         --accent: #2b4bd6;
-        --r: 18px;
+        --r: 16px;
       }
       @media (prefers-color-scheme: dark) {
         :root:not([data-theme="light"]) {
@@ -63,12 +67,10 @@
         box-sizing: border-box;
       }
       html {
-        height: 100%;
         scroll-padding-top: env(safe-area-inset-top, 0px);
       }
       body {
         margin: 0;
-        min-height: 100%;
         background: var(--bg);
         color: var(--ink);
         font:
@@ -87,7 +89,7 @@
         outline-offset: 3px;
       }
       .wrap {
-        max-width: 960px;
+        max-width: 980px;
         margin: 0 auto;
         padding: 0 18px;
       }
@@ -95,32 +97,49 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 14px 0;
         gap: 12px;
+        padding: 14px 0;
         flex-wrap: wrap;
       }
       .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
         font-weight: 900;
         font-size: 1.5rem;
-        letter-spacing: -0.03em;
+        letter-spacing: -0.04em;
         text-decoration: none;
         color: var(--ink);
       }
-      .logo i {
-        font-style: normal;
-        color: var(--wait);
+      .lights {
+        display: inline-flex;
+        gap: 3px;
+      }
+      .lights i {
+        width: 9px;
+        height: 22px;
+        border-radius: 5px;
+      }
+      .lights i:nth-child(1) {
+        background: var(--stop);
+      }
+      .lights i:nth-child(2) {
+        background: var(--wait);
+      }
+      .lights i:nth-child(3) {
+        background: var(--go);
       }
       nav {
         display: flex;
         gap: 6px;
-        align-items: center;
         flex-wrap: wrap;
       }
       nav a,
-      nav button {
+      nav button,
+      .btn {
         font: inherit;
         font-size: 0.9rem;
-        padding: 6px 12px;
+        padding: 7px 14px;
         border-radius: 99px;
         border: 1px solid var(--line);
         background: var(--card);
@@ -128,22 +147,150 @@
         text-decoration: none;
         cursor: pointer;
       }
-      nav .soon {
-        color: var(--mute);
-        border-style: dashed;
-        cursor: default;
+      nav a[aria-current="page"] {
+        background: var(--ink);
+        color: var(--bg);
+        border-color: var(--ink);
+      }
+      .btn.primary {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+        font-weight: 700;
+        padding: 11px 22px;
       }
       h1 {
-        font-size: clamp(1.9rem, 5vw, 3rem);
-        line-height: 1.1;
-        letter-spacing: -0.03em;
-        margin: 0.4em 0 0.2em;
+        font-size: clamp(2.2rem, 7vw, 4.4rem);
+        line-height: 1.02;
+        letter-spacing: -0.045em;
         font-weight: 900;
+        margin: 0.3em 0 0.2em;
+      }
+      h2 {
+        font-size: 1.4rem;
+        letter-spacing: -0.02em;
+        margin: 0 0 10px;
       }
       .lead {
         color: var(--mute);
-        max-width: 60ch;
-        margin: 0 0 18px;
+        max-width: 56ch;
+        margin: 0 0 20px;
+      }
+      .hero {
+        display: grid;
+        gap: 22px;
+        grid-template-columns: 1.3fr 1fr;
+        align-items: center;
+        padding: 10px 0 26px;
+      }
+      @media (max-width: 760px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+      }
+      .daily {
+        background: var(--ink);
+        color: var(--bg);
+        border-radius: var(--r);
+        padding: 20px;
+      }
+      .daily p {
+        margin: 0.3em 0 14px;
+        opacity: 0.85;
+      }
+      .daily b {
+        font-size: 1.5rem;
+        letter-spacing: -0.02em;
+      }
+      .daily .btn {
+        background: var(--go);
+        border-color: var(--go);
+        color: #fff;
+        font-weight: 700;
+      }
+      .grid {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+        padding: 18px;
+        text-decoration: none;
+        color: var(--ink);
+      }
+      .card:hover {
+        border-color: var(--accent);
+      }
+      .card .ic {
+        font-size: 2rem;
+      }
+      .card h3 {
+        margin: 0;
+        font-size: 1.2rem;
+      }
+      .card p {
+        margin: 0;
+        color: var(--mute);
+        font-size: 0.95rem;
+      }
+      .card .pb {
+        margin-top: auto;
+        padding-top: 8px;
+        font-size: 0.85rem;
+        color: var(--mute);
+      }
+      .card .pb b {
+        color: var(--ink);
+      }
+      .card.soon {
+        border-style: dashed;
+        opacity: 0.75;
+      }
+      section.s {
+        margin: 34px 0;
+      }
+      .stats {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      }
+      .stat {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 14px;
+      }
+      .stat b {
+        display: block;
+        font-size: 1.6rem;
+        letter-spacing: -0.03em;
+      }
+      .stat span {
+        color: var(--mute);
+        font-size: 0.85rem;
+      }
+      .badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .badge {
+        padding: 6px 12px;
+        border-radius: 99px;
+        border: 1px dashed var(--line);
+        color: var(--mute);
+        font-size: 0.88rem;
+      }
+      .badge.on {
+        border: 1px solid var(--go);
+        color: var(--ink);
+        background: color-mix(in srgb, var(--go) 14%, transparent);
       }
       .game {
         background: var(--card);
@@ -153,11 +300,17 @@
       }
       .bar {
         display: flex;
-        gap: 10px;
         justify-content: space-between;
-        align-items: center;
+        gap: 10px;
         flex-wrap: wrap;
+        align-items: center;
         margin-bottom: 12px;
+        color: var(--mute);
+        font-size: 0.9rem;
+      }
+      .bar b {
+        color: var(--ink);
+        font-size: 1.1rem;
       }
       .seg {
         display: inline-flex;
@@ -168,7 +321,7 @@
       .seg button {
         font: inherit;
         font-size: 0.9rem;
-        padding: 7px 16px;
+        padding: 6px 16px;
         border: 0;
         background: none;
         color: var(--ink);
@@ -179,17 +332,7 @@
         color: var(--bg);
         font-weight: 700;
       }
-      .stats {
-        display: flex;
-        gap: 16px;
-        font-size: 0.9rem;
-        color: var(--mute);
-      }
-      .stats b {
-        color: var(--ink);
-        font-size: 1.1rem;
-      }
-      #pad {
+      .pad {
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -198,7 +341,7 @@
         width: 100%;
         min-height: min(56vh, 380px);
         border: 0;
-        border-radius: calc(var(--r) - 4px);
+        border-radius: 12px;
         background: var(--accent);
         color: #fff;
         font: inherit;
@@ -209,30 +352,134 @@
         padding: 20px;
         transition: background 0.08s;
       }
-      #pad[data-s="wait"] {
-        background: var(--stop);
+      .game[data-l="easy"] {
+        --w: #d7263d;
+        --g: #1faa59;
+        --dc: #f5a400;
       }
-      #pad[data-s="go"] {
-        background: var(--go);
+      .game[data-l="medium"] {
+        --w: #6a3fd6;
+        --g: #12a8c9;
+        --dc: #f5a400;
       }
-      #pad[data-s="decoy"] {
-        background: var(--wait);
+      .game[data-l="hard"] {
+        --w: #2b2744;
+        --g: #ff2d95;
+        --dc: #ffd400;
+      }
+      .pad[data-s="wait"] {
+        background: var(--w, var(--stop));
+      }
+      .pad[data-s="go"] {
+        background: var(--g, var(--go));
+      }
+      .pad[data-s="decoy"] {
+        background: var(--dc, var(--wait));
         color: #1b1300;
       }
-      #pad[data-s="result"] {
+      .seg button::before {
+        content: "";
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        margin-right: 7px;
+        background: var(--sw);
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        top: 22%;
+        transform: translateX(-50%);
+        z-index: 100;
+        background: var(--ink);
+        color: var(--bg);
+        padding: 14px 26px;
+        border-radius: 99px;
+        font-weight: 900;
+        font-size: 1.4rem;
+        letter-spacing: -0.02em;
+        pointer-events: none;
+        animation: pop 2.2s ease forwards;
+      }
+      @keyframes pop {
+        0% {
+          transform: translateX(-50%) scale(0.4);
+          opacity: 0;
+        }
+        15% {
+          transform: translateX(-50%) scale(1.15);
+          opacity: 1;
+        }
+        25% {
+          transform: translateX(-50%) scale(1);
+        }
+        80% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateX(-50%) scale(1);
+          opacity: 0;
+        }
+      }
+      .pad[data-s="result"] {
         background: var(--ink);
         color: var(--bg);
       }
-      #big {
-        font-size: clamp(2rem, 9vw, 4.4rem);
+      .big {
+        font-size: clamp(2rem, 9vw, 4.2rem);
         font-weight: 900;
         letter-spacing: -0.03em;
         line-height: 1.1;
       }
-      #sub {
+      .sub {
         opacity: 0.9;
         margin-top: 8px;
-        max-width: 34ch;
+        max-width: 36ch;
+      }
+      .stage {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        min-height: min(56vh, 380px);
+        gap: 14px;
+        padding: 16px;
+        border-radius: 12px;
+        background: var(--bg);
+      }
+      .stage input {
+        font: inherit;
+        font-size: 2rem;
+        text-align: center;
+        width: min(100%, 340px);
+        padding: 10px;
+        border-radius: 12px;
+        border: 2px solid var(--line);
+        background: var(--card);
+        color: var(--ink);
+        letter-spacing: 0.1em;
+      }
+      .digits {
+        font-size: clamp(2.2rem, 10vw, 4.5rem);
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        word-break: break-all;
+      }
+      .meter {
+        width: min(100%, 340px);
+        height: 8px;
+        border-radius: 9px;
+        background: var(--line);
+        overflow: hidden;
+      }
+      .meter i {
+        display: block;
+        height: 100%;
+        width: 100%;
+        background: var(--wait);
+        transform-origin: left;
       }
       .dots {
         display: flex;
@@ -247,57 +494,12 @@
         background: var(--line);
       }
       .dots span.on {
-        background: var(--go);
+        background: var(--g, var(--go));
       }
-      .dots span.bad {
-        background: var(--stop);
-      }
-      #live {
-        position: absolute;
-        left: -9999px;
-      }
-      .ad {
-        margin: 22px 0;
-        min-height: 100px;
-        border: 1px dashed var(--line);
-        border-radius: 12px;
-        display: grid;
-        place-items: center;
-        color: var(--mute);
-        font-size: 0.8rem;
-      }
-      .ad small {
-        display: block;
-        text-align: center;
-      }
-      section.info {
-        margin: 34px 0;
-      }
-      h2 {
-        font-size: 1.5rem;
-        letter-spacing: -0.02em;
-        margin: 0 0 8px;
-      }
-      .grid {
-        display: grid;
-        gap: 14px;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      }
-      .box {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: var(--r);
-        padding: 16px;
-      }
-      .box h3 {
-        margin: 0 0 6px;
-        font-size: 1.05rem;
-      }
-      .box p,
       .info p,
       .info li {
         color: var(--mute);
-        margin: 0.3em 0;
+        max-width: 70ch;
       }
       table {
         width: 100%;
@@ -314,6 +516,13 @@
         color: var(--mute);
         font-weight: 600;
       }
+      .box {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+        padding: 16px;
+        overflow-x: auto;
+      }
       details {
         background: var(--card);
         border: 1px solid var(--line);
@@ -325,6 +534,24 @@
         cursor: pointer;
         font-weight: 700;
       }
+      details p {
+        margin: 0.4em 0;
+        color: var(--mute);
+      }
+      .ad {
+        margin: 22px 0;
+        min-height: 90px;
+        border: 1px dashed var(--line);
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        color: var(--mute);
+        font-size: 0.8rem;
+      }
+      .crumb {
+        font-size: 0.9rem;
+        margin-top: 6px;
+      }
       footer {
         border-top: 1px solid var(--line);
         padding: 22px 0 36px;
@@ -335,36 +562,38 @@
         gap: 12px;
         flex-wrap: wrap;
       }
-      .spark {
-        display: flex;
-        align-items: flex-end;
-        gap: 3px;
-        height: 48px;
-        margin-top: 8px;
+      [data-v] {
+        display: none;
       }
-      .spark i {
-        flex: 1;
-        background: var(--accent);
-        border-radius: 3px 3px 0 0;
-        min-height: 3px;
-        opacity: 0.85;
+      [data-v].on {
+        display: block;
+      }
+      #live {
+        position: absolute;
+        left: -9999px;
       }
       @media (prefers-reduced-motion: reduce) {
-        #pad {
+        .pad {
           transition: none;
+        }
+        .toast {
+          animation: none;
         }
       }
     </style>
-    <meta name="google-site-verification" content="3DDzvPcKEiAqcd7s5VFhdcmq6cASnZN2hl5qi6PA4xc" />
   </head>
   <body>
     <div class="wrap">
       <header>
-        <a class="logo" href="/">Jhat<i>pat</i></a>
-        <nav aria-label="Games">
-          <a href="/" aria-current="page">Reaction Test</a>
-          <span class="soon">Memory (soon)</span>
-          <span class="soon">Aim (soon)</span>
+        <a class="logo" href="#home"
+          ><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span
+          >FlashPlay</a
+        >
+        <nav aria-label="Main">
+          <a href="#home" data-n="home">Home</a
+          ><a href="#reaction" data-n="reaction">Reaction</a
+          ><a href="#number" data-n="number">Number memory</a
+          ><a href="#click" data-n="click">Click speed</a>
           <button
             id="theme"
             type="button"
@@ -374,238 +603,283 @@
           </button>
         </nav>
       </header>
-
+      <div id="live" aria-live="polite"></div>
       <main>
-        <h1>How fast are your reflexes?</h1>
-        <p class="lead">
-          Tap the pad the moment it turns green. Five rounds, measured in
-          milliseconds. No sign-up, no download. Your scores stay on your
-          device.
-        </p>
-
-        <div class="game" id="game">
-          <div class="bar">
-            <div class="seg" role="group" aria-label="Difficulty">
-              <button type="button" data-d="easy" aria-pressed="false">
-                Easy
-              </button>
-              <button type="button" data-d="medium" aria-pressed="true">
-                Medium
-              </button>
-              <button type="button" data-d="hard" aria-pressed="false">
-                Hard
-              </button>
+        <!-- HOME -->
+        <div data-v="home">
+          <div class="hero">
+            <div>
+              <h1>Games that take a minute. Scores you’ll want to beat.</h1>
+              <p class="lead">
+                Free reaction, memory and speed tests. No sign-up, no download.
+                Your best scores stay on your device.
+              </p>
+              <a class="btn primary" href="#reaction" id="cta">Play now</a>
             </div>
-            <div class="stats">
-              <span>Best <b id="best">–</b></span>
-              <span>Plays <b id="plays">0</b></span>
-              <span>Day streak <b id="streak">0</b></span>
-            </div>
+            <div class="daily" id="daily"></div>
           </div>
-          <button id="pad" type="button" data-s="idle" aria-describedby="live">
-            <span id="big">Tap to start</span>
-            <span id="sub">Or press Space. Wait for green.</span>
-          </button>
-          <div class="dots" id="dots" aria-hidden="true"></div>
-          <div id="live" aria-live="polite"></div>
+          <section class="s">
+            <h2>Pick a game</h2>
+            <div class="grid" id="cards"></div>
+          </section>
+          <section class="s">
+            <h2>Your stats</h2>
+            <div class="stats" id="stats"></div>
+          </section>
+          <section class="s">
+            <h2>Badges</h2>
+            <div class="badges" id="badges"></div>
+          </section>
+          <aside class="ad" aria-label="Advertisement">
+            Ad space (kept away from gameplay)
+          </aside>
+          <section class="s info" id="about">
+            <h2>About FlashPlay</h2>
+            <p>
+              FlashPlay is a collection of short, free browser games that load
+              in a flash. We build short, honest browser games you can finish in
+              under a minute and replay to beat your own record. No accounts, no
+              tracking of your scores, and no tricks to keep you playing.
+            </p>
+            <h2 style="margin-top: 22px">Leaderboards</h2>
+            <p>
+              Shared leaderboards and daily rankings are planned. They need a
+              small server, so for now every score is your personal best on this
+              device.
+            </p>
+            <h2 style="margin-top: 22px" id="privacy">Privacy</h2>
+            <p>
+              Your scores are saved in your browser’s local storage and never
+              sent to us. If we show ads, ad partners may use cookies under
+              their own policies. Clearing site data deletes your scores.
+              Questions? Add your contact email here.
+            </p>
+          </section>
         </div>
 
-        <aside class="ad" aria-label="Advertisement">
-          <small
-            >Ad space (responsive banner)<br />Kept outside the game area</small
-          >
-        </aside>
-
-        <section class="info" id="rules">
-          <h2>How to play</h2>
-          <div class="grid">
-            <div class="box">
-              <h3>1. Wait</h3>
-              <p>Press the pad. It turns red. Keep still until it changes.</p>
-            </div>
-            <div class="box">
-              <h3>2. Tap on green</h3>
-              <p>
-                The moment you see green, tap, click or press Space. Your time
-                appears in milliseconds.
-              </p>
-            </div>
-            <div class="box">
-              <h3>3. Don’t jump early</h3>
-              <p>
-                Tapping before green is a false start. The round repeats and
-                costs you points.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section class="info">
-          <h2>Difficulty levels</h2>
-          <div class="box" style="overflow-x: auto">
-            <table>
-              <tr>
-                <th>Level</th>
-                <th>Wait time</th>
-                <th>Twist</th>
-                <th>Score</th>
-              </tr>
-              <tr>
-                <td>Easy</td>
-                <td>1.5–3.5 s</td>
-                <td>None</td>
-                <td>×1</td>
-              </tr>
-              <tr>
-                <td>Medium</td>
-                <td>1.5–5 s</td>
-                <td>Longer, less predictable waits</td>
-                <td>×1.5</td>
-              </tr>
-              <tr>
-                <td>Hard</td>
-                <td>1–4.5 s</td>
-                <td>Orange decoy flashes. Only green counts.</td>
-                <td>×2</td>
-              </tr>
-            </table>
-          </div>
-        </section>
-
-        <section class="info">
-          <h2>Your recent games</h2>
-          <div class="box">
-            <p id="histtxt">Play a game to start your history.</p>
-            <div class="spark" id="spark" aria-hidden="true"></div>
-          </div>
-        </section>
-
-        <aside class="ad" aria-label="Advertisement">
-          <small>Ad space (in-content)</small>
-        </aside>
-
-        <section class="info" id="about">
-          <h2>What is a good reaction time?</h2>
-          <p>
-            Most people react to a visual signal in about 200 to 300
-            milliseconds. Under 200 ms is very quick. Over 400 ms often means
-            tiredness, distraction or a slow screen or connection.
+        <!-- REACTION -->
+        <div data-v="reaction">
+          <p class="crumb"><a href="#home">Home</a> / Reaction time test</p>
+          <h1>Reaction time test</h1>
+          <p class="lead">
+            Tap the pad the moment it changes colour and says TAP. Five rounds,
+            measured in milliseconds.
           </p>
-          <div class="box" style="overflow-x: auto; margin-top: 10px">
-            <table>
-              <tr>
-                <th>Average</th>
-                <th>Rating</th>
-              </tr>
-              <tr>
-                <td>Under 200 ms</td>
-                <td>Lightning</td>
-              </tr>
-              <tr>
-                <td>200–250 ms</td>
-                <td>Sharp</td>
-              </tr>
-              <tr>
-                <td>250–320 ms</td>
-                <td>Typical</td>
-              </tr>
-              <tr>
-                <td>320–450 ms</td>
-                <td>Steady</td>
-              </tr>
-              <tr>
-                <td>Over 450 ms</td>
-                <td>Warming up</td>
-              </tr>
-            </table>
+          <div class="game" id="rgame" data-l="medium">
+            <div class="bar">
+              <div class="seg" role="group" aria-label="Difficulty" id="rdiff">
+                <button
+                  type="button"
+                  data-d="easy"
+                  style="--sw: #1faa59"
+                  aria-pressed="false"
+                >
+                  Easy</button
+                ><button
+                  type="button"
+                  data-d="medium"
+                  style="--sw: #12a8c9"
+                  aria-pressed="true"
+                >
+                  Medium</button
+                ><button
+                  type="button"
+                  data-d="hard"
+                  style="--sw: #ff2d95"
+                  aria-pressed="false"
+                >
+                  Hard
+                </button>
+              </div>
+              <span>Best <b id="rbest">–</b></span>
+            </div>
+            <button class="pad" id="rpad" data-s="idle" type="button">
+              <span class="big" id="rbig">Tap to start</span
+              ><span class="sub" id="rsub"
+                >Or press Space. Wait for the colour change.</span
+              >
+            </button>
+            <div class="dots" id="rdots" aria-hidden="true"></div>
           </div>
-          <h2 style="margin-top: 26px">Tips to react faster</h2>
-          <ul>
-            <li>
-              Rest your finger on the pad and keep your eyes on its center.
-            </li>
-            <li>Play when rested. Reaction time slows when you are tired.</li>
-            <li>
-              Use a device with a fast screen. Phones, laptops and monitors add
-              different delays, so compare scores on the same device.
-            </li>
-            <li>
-              Do not guess. A false start costs more than a slightly slow tap.
-            </li>
-          </ul>
-        </section>
+          <aside class="ad" aria-label="Advertisement">Ad space</aside>
+          <section class="s info">
+            <h2>How to play</h2>
+            <ul>
+              <li>
+                Press the pad. It turns to its waiting colour. Keep still.
+              </li>
+              <li>
+                When the colour changes and says TAP, tap, click or press Space.
+              </li>
+              <li>
+                Easy is red to green. Medium is purple to blue. Hard is dark to
+                pink, with yellow decoy flashes that do not count.
+              </li>
+              <li>Tapping early is a false start. The round repeats.</li>
+            </ul>
+            <h2 style="margin-top: 22px">What is a good reaction time?</h2>
+            <p>
+              Most people react to a visual signal in about 200 to 300 ms.
+              Screens and devices add small delays, so compare scores on the
+              same device.
+            </p>
+            <div class="box">
+              <table>
+                <tr>
+                  <th>Average</th>
+                  <th>Rating</th>
+                </tr>
+                <tr>
+                  <td>Under 200 ms</td>
+                  <td>Lightning</td>
+                </tr>
+                <tr>
+                  <td>200–250 ms</td>
+                  <td>Sharp</td>
+                </tr>
+                <tr>
+                  <td>250–320 ms</td>
+                  <td>Typical</td>
+                </tr>
+                <tr>
+                  <td>320–450 ms</td>
+                  <td>Steady</td>
+                </tr>
+                <tr>
+                  <td>Over 450 ms</td>
+                  <td>Warming up</td>
+                </tr>
+              </table>
+            </div>
+            <details>
+              <summary>Is this scientifically accurate?</summary>
+              <p>
+                It is a fun estimate, not a medical test. Use it to track your
+                own progress.
+              </p>
+            </details>
+          </section>
+        </div>
 
-        <section class="info" id="faq">
-          <h2>Questions</h2>
-          <details>
-            <summary>Is it free, and do I need an account?</summary>
-            <p>Free, with no account. Everything runs in your browser.</p>
-          </details>
-          <details>
-            <summary>Where are my scores saved?</summary>
+        <!-- NUMBER -->
+        <div data-v="number">
+          <p class="crumb"><a href="#home">Home</a> / Number memory test</p>
+          <h1>Number memory test</h1>
+          <p class="lead">
+            Memorise the number, then type it back. Each level adds one digit.
+          </p>
+          <div class="game">
+            <div class="bar">
+              <span>Level <b id="nlvl">1</b></span
+              ><span>Best level <b id="nbest">–</b></span>
+            </div>
+            <div class="stage" id="nstage"></div>
+          </div>
+          <aside class="ad" aria-label="Advertisement">Ad space</aside>
+          <section class="s info">
+            <h2>How to play</h2>
+            <ul>
+              <li>
+                A number flashes on screen. The display time grows a little with
+                each level.
+              </li>
+              <li>Type it from memory and press Enter.</li>
+              <li>
+                Get it right to move up. Get it wrong and the run ends, showing
+                the correct number.
+              </li>
+            </ul>
+            <h2 style="margin-top: 22px">Tips</h2>
             <p>
-              In your browser’s local storage on this device only. Clearing site
-              data removes them.
+              Chunk digits into groups of two or three, like a phone number. Say
+              them quietly in your head. Most adults manage about 7 digits
+              before it gets hard, so 8 or more is a strong result.
             </p>
-          </details>
-          <details>
-            <summary>Is this scientifically accurate?</summary>
-            <p>
-              It is a fun estimate. Screen refresh, device and browser add small
-              delays, so use it to track your own progress, not as a medical
-              test.
-            </p>
-          </details>
-          <details>
-            <summary>Can I play on my phone?</summary>
-            <p>
-              Yes. The whole pad is a large tap target and works on phones,
-              tablets and computers.
-            </p>
-          </details>
-        </section>
+          </section>
+        </div>
+
+        <!-- CLICK -->
+        <div data-v="click">
+          <p class="crumb"><a href="#home">Home</a> / Click speed test</p>
+          <h1>Click speed test</h1>
+          <p class="lead">How many times can you click or tap in 10 seconds?</p>
+          <div class="game">
+            <div class="bar">
+              <span>Clicks <b id="cn">0</b></span
+              ><span>Best <b id="cbest">–</b></span>
+            </div>
+            <button class="pad" id="cpad" data-s="idle" type="button">
+              <span class="big" id="cbig">Tap to start</span
+              ><span class="sub" id="csub"
+                >The timer starts on your first click.</span
+              >
+            </button>
+            <div class="meter" style="margin: 12px auto 0">
+              <i id="cmeter"></i>
+            </div>
+          </div>
+          <aside class="ad" aria-label="Advertisement">Ad space</aside>
+          <section class="s info">
+            <h2>How to play</h2>
+            <ul>
+              <li>
+                Click or tap the pad. The 10-second timer starts on your first
+                click.
+              </li>
+              <li>Your score is clicks per second (CPS).</li>
+              <li>
+                Space also works. Tap with one finger or alternate two on a
+                phone.
+              </li>
+            </ul>
+            <div class="box">
+              <table>
+                <tr>
+                  <th>CPS</th>
+                  <th>Rating</th>
+                </tr>
+                <tr>
+                  <td>Under 4</td>
+                  <td>Warming up</td>
+                </tr>
+                <tr>
+                  <td>4–6</td>
+                  <td>Typical</td>
+                </tr>
+                <tr>
+                  <td>6–8</td>
+                  <td>Fast</td>
+                </tr>
+                <tr>
+                  <td>8+</td>
+                  <td>Elite</td>
+                </tr>
+              </table>
+            </div>
+          </section>
+        </div>
       </main>
-
       <footer>
-        <span>© Jhatpat. Free browser games for quick minds.</span>
-        <span
-          ><a href="#rules">How to play</a> · <a href="#faq">FAQ</a> ·
-          <a href="#about">About reaction time</a></span
+        <span>© FlashPlay. Free browser games for quick minds.</span
+        ><span
+          ><a href="#about">About</a> · <a href="#privacy">Privacy</a></span
         >
       </footer>
     </div>
 
     <script>
       (() => {
-        const $ = (s) => document.querySelector(s);
-        const pad = $("#pad"),
-          big = $("#big"),
-          sub = $("#sub"),
-          dots = $("#dots"),
-          live = $("#live");
-        const CFG = {
-          easy: { min: 1500, max: 3500, mult: 1, decoy: false },
-          medium: { min: 1500, max: 5000, mult: 1.5, decoy: false },
-          hard: { min: 1000, max: 4500, mult: 2, decoy: true },
-        };
-        const ROUNDS = 5,
-          KEY = "jhatpat:v1";
-        let diff = "medium",
-          state = "idle",
-          round = 0,
-          times = [],
-          points = 0,
-          misses = 0,
-          t0 = 0,
-          timers = [];
-
-        // storage (safe if blocked)
+        const $ = (s) => document.querySelector(s),
+          live = $("#live"),
+          KEY = "jhatpat:v2";
+        const rnd = (a, b) => a + Math.random() * (b - a);
+        const dayStr = (d) => d.toISOString().slice(0, 10);
         const def = () => ({
           best: {},
-          plays: 0,
-          hist: [],
+          plays: {},
           streak: 0,
           last: "",
+          daily: {},
         });
         let save = def();
         try {
@@ -617,207 +891,514 @@
             localStorage.setItem(KEY, JSON.stringify(save));
           } catch (e) {}
         };
-        const day = (d) => d.toISOString().slice(0, 10);
-
-        function ui() {
-          $("#best").textContent = save.best[diff]
-            ? save.best[diff] + " ms"
-            : "–";
-          $("#plays").textContent = save.plays;
-          $("#streak").textContent = save.streak;
-          const h = save.hist.slice(-20);
-          $("#histtxt").textContent = h.length
-            ? `Last ${h.length} game${h.length > 1 ? "s" : ""}: lower bars are faster.`
-            : "Play a game to start your history.";
-          const mx = Math.max(400, ...h.map((x) => x.avg));
-          $("#spark").innerHTML = h
-            .map(
-              (x) =>
-                `<i style="height:${Math.round((x.avg / mx) * 100)}%" title="${x.avg} ms (${x.d})"></i>`,
-            )
-            .join("");
-        }
-        function drawDots() {
-          dots.innerHTML = "";
-          for (let i = 0; i < ROUNDS; i++) {
-            const s = document.createElement("span");
-            if (i < times.length) s.className = "on";
-            dots.appendChild(s);
-          }
-        }
-        function set(s, b, t) {
-          state = s;
-          pad.dataset.s = s;
-          big.textContent = b;
-          sub.textContent = t || "";
-          live.textContent = b + ". " + (t || "");
-        }
-        const clear = () => {
-          timers.forEach(clearTimeout);
-          timers = [];
+        const GAMES = {
+          reaction: {
+            n: "Reaction time test",
+            ic: "⚡",
+            d: "Tap on the colour change. Five rounds in milliseconds.",
+            fmt: (v) => v + " ms",
+            low: true,
+          },
+          number: {
+            n: "Number memory test",
+            ic: "🧠",
+            d: "Remember longer and longer numbers.",
+            fmt: (v) => "Level " + v,
+          },
+          click: {
+            n: "Click speed test",
+            ic: "👆",
+            d: "Click as fast as you can for 10 seconds.",
+            fmt: (v) => v + " CPS",
+          },
         };
-        const rnd = (a, b) => a + Math.random() * (b - a);
-
-        function reset() {
-          clear();
-          round = 0;
-          times = [];
-          points = 0;
-          misses = 0;
-          drawDots();
-          next();
-        }
-        function next() {
-          const c = CFG[diff];
-          set(
-            "wait",
-            "Wait for green…",
-            `Round ${times.length + 1} of ${ROUNDS}`,
-          );
-          const total = rnd(c.min, c.max);
-          if (c.decoy && total > 2200 && Math.random() < 0.7) {
-            const at = rnd(700, total - 900);
-            timers.push(
-              setTimeout(() => {
-                set("decoy", "Not yet!", "Only green counts.");
-                timers.push(
-                  setTimeout(() => {
-                    if (state === "decoy")
-                      set(
-                        "wait",
-                        "Wait for green…",
-                        `Round ${times.length + 1} of ${ROUNDS}`,
-                      );
-                  }, 400),
-                );
-              }, at),
-            );
+        const ORDER = Object.keys(GAMES);
+        const todayGame = () =>
+          ORDER[Math.floor(Date.now() / 864e5) % ORDER.length];
+        function played(g, score) {
+          save.plays[g] = (save.plays[g] || 0) + 1;
+          const old = save.best[g],
+            better =
+              score > 0 &&
+              (GAMES[g].low ? !old || score < old : !old || score > old);
+          if (better) {
+            save.best[g] = score;
+            setTimeout(party, 200);
           }
-          timers.push(
-            setTimeout(() => {
-              set("go", "TAP!", "");
-              t0 = performance.now();
-            }, total),
-          );
-        }
-        function falseStart() {
-          clear();
-          misses++;
-          points -= 100;
-          set("idle", "Too early!", "Tap to retry this round. −100 points.");
-          state = "retry";
-        }
-        function hit() {
-          const ms = Math.round(performance.now() - t0);
-          times.push(ms);
-          points += Math.max(0, Math.round((1000 - ms * 2) * CFG[diff].mult));
-          drawDots();
-          if (times.length < ROUNDS) {
-            set("between", ms + " ms", "Tap for the next round.");
-          } else finish();
-        }
-        function rating(a) {
-          return a < 200
-            ? "Lightning"
-            : a < 250
-              ? "Sharp"
-              : a < 320
-                ? "Typical"
-                : a < 450
-                  ? "Steady"
-                  : "Warming up";
-        }
-        function finish() {
-          const avg = Math.round(times.reduce((a, b) => a + b, 0) / ROUNDS),
-            fast = Math.min(...times);
-          const score = Math.max(0, Math.round(points));
-          const prev = save.best[diff];
-          const isBest = !prev || avg < prev;
-          if (isBest) save.best[diff] = avg;
-          save.plays++;
-          save.hist.push({ avg, d: diff });
-          save.hist = save.hist.slice(-50);
-          const today = day(new Date()),
+          const t = dayStr(new Date()),
             y = new Date();
           y.setDate(y.getDate() - 1);
-          if (save.last !== today) {
-            save.streak = save.last === day(y) ? save.streak + 1 : 1;
-            save.last = today;
+          if (save.last !== t) {
+            save.streak = save.last === dayStr(y) ? save.streak + 1 : 1;
+            save.last = t;
           }
+          if (g === todayGame()) save.daily[t] = true;
           persist();
-          set(
-            "result",
-            avg + " ms · " + rating(avg),
-            `Fastest ${fast} ms · Score ${score}${misses ? ` · ${misses} false start${misses > 1 ? "s" : ""}` : ""}${isBest ? " · New best!" : ""} Tap to play again.`,
-          );
-          state = "done";
-          ui();
+          return better;
         }
-        function press(e) {
-          if (e && e.type === "keydown") {
-            if (e.code !== "Space") return;
-            e.preventDefault();
-            if (e.repeat) return;
-          }
-          if (state === "idle" || state === "done") {
-            reset();
-            return;
-          }
-          if (state === "retry" || state === "between") {
-            next();
-            return;
-          }
-          if (state === "wait" || state === "decoy") {
-            falseStart();
-            return;
-          }
-          if (state === "go") {
-            hit();
-          }
+        function party() {
+          const t = document.createElement("div");
+          t.className = "toast";
+          t.setAttribute("aria-hidden", "true");
+          t.textContent = "🎉 New best!";
+          document.body.appendChild(t);
+          setTimeout(() => t.remove(), 2300);
+          if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+          const c = document.createElement("canvas");
+          c.setAttribute("aria-hidden", "true");
+          c.style.cssText =
+            "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99";
+          document.body.appendChild(c);
+          const x = c.getContext("2d"),
+            W = (c.width = innerWidth),
+            H = (c.height = innerHeight);
+          const cols = [
+              "#ff2d95",
+              "#ffd400",
+              "#1faa59",
+              "#12a8c9",
+              "#7f9bff",
+              "#ff6b35",
+            ],
+            P = [];
+          for (let k = 0; k < 2; k++)
+            for (let i = 0; i < 80; i++) {
+              const a = -Math.PI / 2 + (k ? -1 : 1) * rnd(0.1, 0.8),
+                v = rnd(11, 24) * Math.min(1, H / 800 + 0.4);
+              P.push({
+                x: k ? W * 0.92 : W * 0.08,
+                y: H + 10,
+                vx: Math.cos(a) * v,
+                vy: Math.sin(a) * v,
+                w: rnd(6, 11),
+                h: rnd(4, 7),
+                r: rnd(0, 6),
+                vr: rnd(-0.3, 0.3),
+                c: cols[i % cols.length],
+              });
+            }
+          let f = 0;
+          (function loop() {
+            x.clearRect(0, 0, W, H);
+            f++;
+            P.forEach((p) => {
+              p.vy += 0.35;
+              p.vx *= 0.99;
+              p.vy *= 0.99;
+              p.x += p.vx;
+              p.y += p.vy;
+              p.r += p.vr;
+              x.save();
+              x.globalAlpha = Math.min(1, (200 - f) / 40);
+              x.translate(p.x, p.y);
+              x.rotate(p.r);
+              x.fillStyle = p.c;
+              x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+              x.restore();
+            });
+            f < 200 ? requestAnimationFrame(loop) : c.remove();
+          })();
         }
-        pad.addEventListener("pointerdown", (e) => {
-          e.preventDefault();
-          press(e);
-        });
-        pad.addEventListener("keydown", (e) => {
-          if (e.code === "Enter") e.preventDefault();
-          press(e);
-        });
-        document.addEventListener("keydown", (e) => {
-          if (
-            e.code === "Space" &&
-            document.activeElement !== pad &&
-            !/BUTTON|SUMMARY|A/.test(document.activeElement.tagName)
-          ) {
-            press(e);
-          }
-        });
+        const total = () =>
+          Object.values(save.plays).reduce((a, b) => a + b, 0);
+        const BADGES = [
+          ["First game", () => total() >= 1],
+          ["10 games", () => total() >= 10],
+          ["3-day streak", () => save.streak >= 3],
+          [
+            "Sharp reflexes (under 250 ms)",
+            () => save.best.reaction && save.best.reaction < 250,
+          ],
+          ["Memory level 8", () => save.best.number >= 8],
+          ["8 clicks per second", () => save.best.click >= 8],
+          ["Tried every game", () => ORDER.every((g) => save.plays[g])],
+        ];
+        function home() {
+          const g = todayGame(),
+            done = save.daily[dayStr(new Date())];
+          $("#daily").innerHTML =
+            `<small>Today’s challenge</small><br><b>${GAMES[g].ic} ${GAMES[g].n}</b><p>${done ? "Done for today. Come back tomorrow, or try to beat your best." : "One quick game. Beat your best to keep your streak going."}</p><a class="btn" href="#${g}">${done ? "Play again" : "Play today’s game"}</a>`;
+          $("#cards").innerHTML =
+            ORDER.map((k) => {
+              const G = GAMES[k],
+                b = save.best[k];
+              return `<a class="card" href="#${k}"><span class="ic" aria-hidden="true">${G.ic}</span><h3>${G.n}</h3><p>${G.d}</p><span class="pb">Your best: <b>${b ? G.fmt(b) : "not played yet"}</b></span></a>`;
+            }).join("") +
+            `<div class="card soon"><span class="ic" aria-hidden="true">🎯</span><h3>More games soon</h3><p>Pattern memory and aim tests are next.</p></div>`;
+          $("#stats").innerHTML =
+            `<div class="stat"><b>${total()}</b><span>Games played</span></div><div class="stat"><b>${save.streak}</b><span>Day streak</span></div><div class="stat"><b>${BADGES.filter((b) => b[1]()).length}/${BADGES.length}</b><span>Badges</span></div>`;
+          $("#badges").innerHTML = BADGES.map(
+            (b) =>
+              `<span class="badge ${b[1]() ? "on" : ""}">${b[1]() ? "✓ " : ""}${b[0]}</span>`,
+          ).join("");
+        }
+        const say = (t) => (live.textContent = t);
+        let stop = () => {};
 
-        document.querySelectorAll(".seg button").forEach((b) =>
-          b.addEventListener("click", () => {
-            diff = b.dataset.d;
-            document
-              .querySelectorAll(".seg button")
-              .forEach((x) => x.setAttribute("aria-pressed", x === b));
-            clear();
-            times = [];
-            drawDots();
+        /* REACTION */
+        function reaction() {
+          const pad = $("#rpad"),
+            big = $("#rbig"),
+            sub = $("#rsub"),
+            dots = $("#rdots"),
+            ROUNDS = 5;
+          let diff = "medium",
+            state = "idle",
+            times = [],
+            t0 = 0,
+            timers = [],
+            misses = 0;
+          const clear = () => {
+            timers.forEach(clearTimeout);
+            timers = [];
+          };
+          const set = (s, b, t) => {
+            state = s;
+            pad.dataset.s = s;
+            big.textContent = b;
+            sub.textContent = t || "";
+            say(b + ". " + (t || ""));
+          };
+          const best = () =>
+            ($("#rbest").textContent = save.best.reaction
+              ? save.best.reaction + " ms"
+              : "–");
+          const draw = () => {
+            dots.innerHTML = "";
+            for (let i = 0; i < ROUNDS; i++) {
+              const s = document.createElement("span");
+              if (i < times.length) s.className = "on";
+              dots.appendChild(s);
+            }
+          };
+          const label = (a) =>
+            a < 200
+              ? "Lightning"
+              : a < 250
+                ? "Sharp"
+                : a < 320
+                  ? "Typical"
+                  : a < 450
+                    ? "Steady"
+                    : "Warming up";
+          function next() {
             set(
-              "idle",
-              "Tap to start",
-              `${b.textContent} mode. Or press Space.`,
+              "wait",
+              "Wait for it…",
+              `Round ${times.length + 1} of ${ROUNDS}`,
             );
-            ui();
-          }),
-        );
-        $("#theme").addEventListener("click", () => {
+            const total =
+              diff === "hard"
+                ? rnd(1000, 4500)
+                : diff === "medium"
+                  ? rnd(1500, 5000)
+                  : rnd(1500, 3500);
+            if (diff === "hard" && total > 2200 && Math.random() < 0.7) {
+              timers.push(
+                setTimeout(
+                  () => {
+                    set("decoy", "Not yet!", "Only the TAP colour counts.");
+                    timers.push(
+                      setTimeout(() => {
+                        if (state === "decoy")
+                          set(
+                            "wait",
+                            "Wait for it…",
+                            `Round ${times.length + 1} of ${ROUNDS}`,
+                          );
+                      }, 400),
+                    );
+                  },
+                  rnd(700, total - 900),
+                ),
+              );
+            }
+            timers.push(
+              setTimeout(() => {
+                set("go", "TAP!", "");
+                t0 = performance.now();
+              }, total),
+            );
+          }
+          function finish() {
+            const avg = Math.round(times.reduce((a, b) => a + b, 0) / ROUNDS),
+              fast = Math.min(...times);
+            const nb = played("reaction", avg);
+            set(
+              "result",
+              avg + " ms · " + label(avg),
+              `Fastest ${fast} ms${misses ? ` · ${misses} false start${misses > 1 ? "s" : ""}` : ""}${nb ? " · New best!" : ""} Tap to play again.`,
+            );
+            state = "done";
+            best();
+          }
+          function press(e) {
+            if (e.type === "keydown") {
+              if (e.code !== "Space") return;
+              e.preventDefault();
+              if (e.repeat) return;
+            }
+            if (state === "idle" || state === "done") {
+              clear();
+              times = [];
+              misses = 0;
+              draw();
+              next();
+              return;
+            }
+            if (state === "retry" || state === "between") {
+              next();
+              return;
+            }
+            if (state === "wait" || state === "decoy") {
+              clear();
+              misses++;
+              set("idle", "Too early!", "Tap to retry this round.");
+              state = "retry";
+              return;
+            }
+            if (state === "go") {
+              const ms = Math.round(performance.now() - t0);
+              times.push(ms);
+              draw();
+              times.length < ROUNDS
+                ? set("between", ms + " ms", "Tap for the next round.")
+                : finish();
+            }
+          }
+          const onPtr = (e) => {
+              e.preventDefault();
+              press(e);
+            },
+            onKey = (e) => {
+              if (e.code === "Space" && document.activeElement !== pad)
+                press(e);
+            };
+          pad.onpointerdown = onPtr;
+          pad.onkeydown = (e) => {
+            if (e.code === "Enter") e.preventDefault();
+            press(e);
+          };
+          document.addEventListener("keydown", onKey);
+          document.querySelectorAll("#rdiff button").forEach(
+            (b) =>
+              (b.onclick = () => {
+                diff = b.dataset.d;
+                document
+                  .querySelectorAll("#rdiff button")
+                  .forEach((x) => x.setAttribute("aria-pressed", x === b));
+                $("#rgame").dataset.l = diff;
+                clear();
+                times = [];
+                draw();
+                set(
+                  "idle",
+                  "Tap to start",
+                  b.textContent + " mode. Or press Space.",
+                );
+              }),
+          );
+          $("#rgame").dataset.l = diff;
+          set(
+            "idle",
+            "Tap to start",
+            "Or press Space. Wait for the colour change.",
+          );
+          draw();
+          best();
+          stop = () => {
+            clear();
+            document.removeEventListener("keydown", onKey);
+          };
+        }
+
+        /* NUMBER MEMORY */
+        function number() {
+          const st = $("#nstage");
+          let lvl = 1,
+            timer;
+          const best = () => {
+            $("#nbest").textContent = save.best.number || "–";
+            $("#nlvl").textContent = lvl;
+          };
+          function start() {
+            lvl = 1;
+            show();
+          }
+          function show() {
+            best();
+            const n = Array.from({ length: lvl }, () =>
+              Math.floor(Math.random() * 10),
+            ).join("");
+            const ms = 1200 + lvl * 500;
+            st.innerHTML = `<div class="digits">${n}</div><div class="meter"><i style="transition:transform ${ms}ms linear"></i></div><p class="sub">Remember it…</p>`;
+            say("Memorise: " + n.split("").join(" "));
+            requestAnimationFrame(() =>
+              requestAnimationFrame(() => {
+                const m = st.querySelector(".meter i");
+                if (m) m.style.transform = "scaleX(0)";
+              }),
+            );
+            timer = setTimeout(() => ask(n), ms);
+          }
+          function ask(n) {
+            st.innerHTML = `<p class="sub">What was the number?</p><input id="nin" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Your answer"><button class="btn primary" id="nok" type="button">Submit</button>`;
+            const inp = $("#nin"),
+              go = () =>
+                inp.value === n ? (lvl++, show()) : end(n, inp.value);
+            inp.focus();
+            inp.onkeydown = (e) => {
+              if (e.key === "Enter") go();
+            };
+            $("#nok").onclick = go;
+          }
+          function end(n, a) {
+            const reached = lvl - 1,
+              nb =
+                reached > 0
+                  ? played("number", reached)
+                  : (played("number", 0), false);
+            st.innerHTML = `<div class="big">${reached ? "Level " + reached : "Missed"}</div><p class="sub">Number: <b>${n}</b><br>You typed: ${a || "nothing"}${nb ? "<br>New best!" : ""}</p><button class="btn primary" id="nre" type="button">Play again</button>`;
+            best();
+            $("#nre").onclick = start;
+            $("#nre").focus();
+          }
+          st.innerHTML = `<div class="big">Ready?</div><p class="sub">Numbers get one digit longer every level.</p><button class="btn primary" id="nstart" type="button">Start</button>`;
+          $("#nstart").onclick = start;
+          best();
+          stop = () => clearTimeout(timer);
+        }
+
+        /* CLICK SPEED */
+        function click() {
+          const pad = $("#cpad"),
+            big = $("#cbig"),
+            sub = $("#csub"),
+            meter = $("#cmeter"),
+            DUR = 10000;
+          let state = "idle",
+            n = 0,
+            t0 = 0,
+            raf = 0;
+          const best = () =>
+            ($("#cbest").textContent = save.best.click
+              ? save.best.click + " CPS"
+              : "–");
+          function tick() {
+            const left = Math.max(0, DUR - (performance.now() - t0));
+            meter.style.transform = `scaleX(${left / DUR})`;
+            if (left <= 0) {
+              finish();
+              return;
+            }
+            raf = requestAnimationFrame(tick);
+          }
+          function finish() {
+            state = "done";
+            const cps = Math.round((n / (DUR / 1000)) * 10) / 10,
+              nb = played("click", cps);
+            pad.dataset.s = "result";
+            big.textContent = cps + " CPS";
+            sub.textContent = `${n} clicks in 10 s${nb ? " · New best!" : ""} Tap to play again.`;
+            say(big.textContent);
+            best();
+            setTimeout(() => {
+              if (state === "done") state = "rest";
+            }, 400);
+          }
+          function press(e) {
+            if (e.type === "keydown") {
+              if (e.code !== "Space") return;
+              e.preventDefault();
+              if (e.repeat) return;
+            }
+            if (state === "idle" || state === "rest") {
+              state = "run";
+              n = 1;
+              t0 = performance.now();
+              pad.dataset.s = "go";
+              big.textContent = "1";
+              sub.textContent = "Keep going!";
+              $("#cn").textContent = 1;
+              cancelAnimationFrame(raf);
+              raf = requestAnimationFrame(tick);
+              return;
+            }
+            if (state === "run") {
+              n++;
+              big.textContent = n;
+              $("#cn").textContent = n;
+            }
+          }
+          pad.onpointerdown = (e) => {
+            e.preventDefault();
+            press(e);
+          };
+          pad.onkeydown = (e) => {
+            if (e.code === "Enter") e.preventDefault();
+            press(e);
+          };
+          const onKey = (e) => {
+            if (e.code === "Space" && document.activeElement !== pad) press(e);
+          };
+          document.addEventListener("keydown", onKey);
+          meter.style.transform = "scaleX(1)";
+          best();
+          stop = () => {
+            cancelAnimationFrame(raf);
+            document.removeEventListener("keydown", onKey);
+          };
+        }
+
+        /* ROUTER */
+        const INIT = { reaction, number, click };
+        const META = {
+          home: [
+            "FlashPlay – Free Quick Browser Games: Reaction, Memory & Click Speed Tests",
+          ],
+          reaction: ["Reaction Time Test – How Fast Are You? | FlashPlay"],
+          number: [
+            "Number Memory Test – How Many Digits Can You Remember? | FlashPlay",
+          ],
+          click: [
+            "Click Speed Test – Clicks Per Second in 10 Seconds | FlashPlay",
+          ],
+        };
+        function route() {
+          stop();
+          stop = () => {};
+          let h = location.hash.slice(1) || "home";
+          const anchor = ["about", "privacy"].includes(h);
+          const v = anchor ? "home" : META[h] ? h : "home";
+          document
+            .querySelectorAll("[data-v]")
+            .forEach((e) => e.classList.toggle("on", e.dataset.v === v));
+          document
+            .querySelectorAll("nav a")
+            .forEach((a) =>
+              a.dataset.n === v
+                ? a.setAttribute("aria-current", "page")
+                : a.removeAttribute("aria-current"),
+            );
+          document.title = META[v][0];
+          if (v === "home") home();
+          else INIT[v]();
+          if (anchor)
+            setTimeout(() => {
+              const el = document.getElementById(h);
+              el && el.scrollIntoView();
+            }, 0);
+          else window.scrollTo(0, 0);
+        }
+        addEventListener("hashchange", route);
+        $("#theme").onclick = () => {
           const r = document.documentElement,
-            dark =
-              getComputedStyle(r).getPropertyValue("--bg").trim() === "#0d1426";
+            dark = r.dataset.theme
+              ? r.dataset.theme === "dark"
+              : matchMedia("(prefers-color-scheme:dark)").matches;
           r.dataset.theme = dark ? "light" : "dark";
-        });
-        drawDots();
-        ui();
+        };
+        route();
       })();
     </script>
   </body>
